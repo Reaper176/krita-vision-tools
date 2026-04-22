@@ -1,6 +1,6 @@
 # Krita Vision Tools
 
-[Installation](#installation) | [Release Download](https://github.com/Acly/krita-ai-tools/releases) | [Building](#building)
+[Installation](#installation) | [Release Download](https://github.com/Reaper176/krita-vision-tools/releases) | [Building](#building)
 
 Plugin for Krita which adds various tools and filters based on machine learning:
 * Selection tools to mask objects in your image
@@ -37,11 +37,14 @@ You can find it at Filters › Other › Background Removal...
 
 ## Installation
 
-The current version of the plugin is built for Krita 5.2.13 and has been tested with
-[Krita 5.2.14](https://krita.org/en/download/).
-Using it with other versions may lead to crashes.
+This fork includes Krita 6 compatibility fixes and has been rebuilt successfully
+against Krita 6 / Qt 6 / KF 6 on Linux.
 
-You can download the latest version of the plugin from the [releases page](https://github.com/Acly/krita-ai-tools/releases).
+The upstream project targeted Krita 5.2.x. If you need the original Krita 5
+builds, refer to the upstream repository. This fork is intended for newer Krita
+6-based environments.
+
+You can download the latest version of the plugin from the [releases page](https://github.com/Reaper176/krita-vision-tools/releases).
 Currently **Windows** and **Linux** are supported.
 
 ### Plugin installation
@@ -49,6 +52,7 @@ Currently **Windows** and **Linux** are supported.
 Since version 2.0, the plugin can be installed as a Python extension.
 In Krita, go to Tools › Scripts › Import Python Plugin from File...
 and select the `.zip` file you [downloaded](https://github.com/Acly/krita-ai-tools/releases).
+and select the `.zip` file you [downloaded](https://github.com/Reaper176/krita-vision-tools/releases).
 
 <img width="647" height="203" alt="installation" src="https://github.com/user-attachments/assets/b2115370-65d3-4463-9086-6ae90de6c6ad" />
 
@@ -85,11 +89,41 @@ You can find the location where to place models with the "Folder" button in the 
 To build the plugin, it has to be part of the Krita source tree and build alongside.
 Refer to [Building Krita from Source](https://docs.krita.org/en/untranslatable_pages/building_krita.html#) for setting up the environment.
 
+### Krita 6 notes
+
+This fork includes the minimum source changes needed to build against Krita 6:
+
+* `qt_add_resources(...)` is used for Qt 6 builds
+* `KisProcessingApplicator` calls were updated for the current Krita 6 API
+* the selection-tools source path is anchored to the Krita source tree to avoid
+  symlink-relative include path issues
+
+### Arch Linux / CachyOS dependency baseline
+
+On Arch-based systems, the following packages were required for a successful
+Krita 6 build of this plugin:
+
+```sh
+sudo pacman -S \
+  extra-cmake-modules \
+  immer zug lager \
+  vulkan-headers \
+  qt6-base qt6-svg qt6-tools \
+  karchive kcompletion kconfig kcoreaddons kguiaddons ki18n \
+  kiconthemes kimageformats kio kitemmodels kwidgetsaddons \
+  sonnet threadweaver poppler-qt6 \
+  python-pyqt6 python-pyqt6-sip \
+  boost eigen exiv2 fftw gsl \
+  lcms2 libheif libjpeg-turbo libmypaint \
+  opencolorio openexr openjpeg2 \
+  quazip-qt6 draco imath xsimd
+```
+
 After GIT checkout of the Krita sources, go to the root of the Krita repository,
 and clone this repository into the plugins folder:
 ```sh
 cd krita/plugins
-git clone --recurse-submodules https://github.com/Acly/krita-vision-tools.git
+git clone --recurse-submodules https://github.com/Reaper176/krita-vision-tools.git
 ```
 
 Next modify the `CMakeLists.txt` in the same folder (`krita/plugins`) by
