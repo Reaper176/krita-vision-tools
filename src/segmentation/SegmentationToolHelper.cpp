@@ -112,7 +112,7 @@ void SegmentationToolHelper::processImage(ImageInput const &input)
     KisProcessingApplicator applicator(input.image,
                                        input.node,
                                        KisProcessingApplicator::NO_IMAGE_UPDATES, // XXX
-                                       KisImageSignalVector(),
+                                       QList<KisImageSignalType>(),
                                        kundo2_i18n("Select Segment"));
     processImage(input, applicator);
     applicator.end();
@@ -131,7 +131,7 @@ void SegmentationToolHelper::applySelectionMask(ImageInput const &input,
     KisProcessingApplicator applicator(input.image,
                                        input.node,
                                        KisProcessingApplicator::NO_IMAGE_UPDATES, // XXX
-                                       KisImageSignalVector(),
+                                       QList<KisImageSignalType>(),
                                        kundo2_i18n("Select Segment"));
 
     KisPaintDeviceSP inputImage = selectPaintDevice(input, applicator);

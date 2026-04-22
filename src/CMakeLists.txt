@@ -6,16 +6,20 @@ set(kritavisionml_SOURCES
     segmentation/SegmentationToolHelper.cpp
     segmentation/SelectSegmentFromPointTool.cpp
     segmentation/SelectSegmentFromRectTool.cpp
-    ../../tools/selectiontools/kis_selection_modifier_mapper.cc
+    ${CMAKE_SOURCE_DIR}/plugins/tools/selectiontools/kis_selection_modifier_mapper.cc
 )
 
-qt5_add_resources(kritavisionml_SOURCES ../icons/kritavisionml.qrc)
+if(BUILD_WITH_QT6)
+    qt_add_resources(kritavisionml_SOURCES ../icons/kritavisionml.qrc)
+else()
+    qt5_add_resources(kritavisionml_SOURCES ../icons/kritavisionml.qrc)
+endif()
 
 kis_add_library(kritavisionml MODULE ${kritavisionml_SOURCES})
 
 generate_export_header(kritavisionml BASE_NAME kritavisionml)
 
-target_include_directories(kritavisionml PRIVATE . ../../tools/selectiontools)
+target_include_directories(kritavisionml PRIVATE . ${CMAKE_SOURCE_DIR}/plugins/tools/selectiontools)
 target_compile_features(kritavisionml PRIVATE cxx_std_20)
 target_link_libraries(kritavisionml PRIVATE kritaui kritabasicflakes kritaimage visioncpp)
 

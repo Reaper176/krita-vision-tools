@@ -266,7 +266,7 @@ void InpaintTool::endPrimaryAction(KoPointerEvent *event)
     KisProcessingApplicator applicator(image(),
                                        currentNode(),
                                        KisProcessingApplicator::NONE,
-                                       KisImageSignalVector(),
+                                       QList<KisImageSignalType>(),
                                        kundo2_i18n("Smart Patch"));
 
     // actual inpaint operation. filling in areas masked by user
